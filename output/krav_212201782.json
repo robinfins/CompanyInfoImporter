@@ -1,0 +1,234 @@
+{
+  "partIdentifikator": "212201782",
+  "skjermet": false,
+  "aapentKravMedGjenstaaendeBeloep": [
+    {
+      "partIdentifikator": "212201782",
+      "kravidentifikator": "TEST-110",
+      "kravtype": "tilleggsskattSummariskFellesoppgjør",
+      "opprinneligBeloep": 23468.0,
+      "gjenstaaendeBeloep": 23468.0,
+      "kravforfall": [
+        {
+          "kravforfallsIdentifikator": "49738245",
+          "forfallsdato": "2024-06-30",
+          "opprinneligBeloep": 23468.0,
+          "gjenstaaendeBeloep": 23468.0,
+          "betalingsinformasjon": {
+            "kidnummer": "0095755263306220219",
+            "konto": {
+              "kontoeiersNavn": "SKATTEETATEN - SKATTEINNKREVING",
+              "kontonummer": "76940524802",
+              "iban": "NO42 7694 0524 802",
+              "swiftBIC": "DNBANOKKXXX"
+            }
+          }
+        }
+      ],
+      "stipulerteRenter": 0.0,
+      "kravbeskrivelse": {
+        "spraakTekst": [
+          {
+            "tekst": "Tilleggsskatt summarisk fellesoppgjør",
+            "spraak": "nb"
+          },
+          {
+            "tekst": "Tilleggsskatt summarisk fellesoppgjør",
+            "spraak": "nn"
+          },
+          {
+            "tekst": "Additional tax summary joint settlement",
+            "spraak": "en"
+          }
+        ]
+      },
+      "kravperiode": {
+        "periodeBeskrivelse": {
+          "spraakTekst": [
+            {
+              "tekst": "Termin",
+              "spraak": "nb"
+            }
+          ]
+        },
+        "aar": "2024",
+        "terminTekniskNavn": "3"
+      },
+      "opprettelsesdatoForKrav": "2024-03-16",
+      "kravgruppe": "Andre krav"
+    },
+    {
+      "partIdentifikator": "212201782",
+      "kravidentifikator": "TEST-100",
+      "kravtype": "tilleggsskattSummariskFellesoppgjør",
+      "opprinneligBeloep": 23468.0,
+      "gjenstaaendeBeloep": 23468.0,
+      "kravforfall": [
+        {
+          "kravforfallsIdentifikator": "49738245",
+          "forfallsdato": "2024-04-30",
+          "opprinneligBeloep": 23468.0,
+          "gjenstaaendeBeloep": 23468.0,
+          "betalingsinformasjon": {
+            "kidnummer": "0095755263306220219",
+            "konto": {
+              "kontoeiersNavn": "SKATTEETATEN - SKATTEINNKREVING",
+              "kontonummer": "76940524802",
+              "iban": "NO42 7694 0524 802",
+              "swiftBIC": "DNBANOKKXXX"
+            }
+          }
+        }
+      ],
+      "stipulerteRenter": 0.0,
+      "kravbeskrivelse": {
+        "spraakTekst": [
+          {
+            "tekst": "Tilleggsskatt summarisk fellesoppgjør",
+            "spraak": "nb"
+          },
+          {
+            "tekst": "Tilleggsskatt summarisk fellesoppgjør",
+            "spraak": "nn"
+          },
+          {
+            "tekst": "Additional tax summary joint settlement",
+            "spraak": "en"
+          }
+        ]
+      },
+      "kravperiode": {
+        "periodeBeskrivelse": {
+          "spraakTekst": [
+            {
+              "tekst": "Termin",
+              "spraak": "nb"
+            }
+          ]
+        },
+        "aar": "2024",
+        "terminTekniskNavn": "2"
+      },
+      "opprettelsesdatoForKrav": "2024-03-06",
+      "kravgruppe": "Andre krav"
+    },
+    {
+      "partIdentifikator": "212201782",
+      "kravidentifikator": "TEST-111",
+      "kravtype": "mvaMelding",
+      "opprinneligBeloep": 3200.0,
+      "gjenstaaendeBeloep": 3200.0,
+      "kravforfall": [
+        {
+          "kravforfallsIdentifikator": "TEST-FORFALLSID-111",
+          "forfallsdato": "2024-06-01",
+          "opprinneligBeloep": 3200.0,
+          "gjenstaaendeBeloep": 3200.0,
+          "betalingsinformasjon": {
+            "kidnummer": "0095755263306220219",
+            "konto": {
+              "bankinformasjon": "DNB, Postboks 1600 Sentrum, NO-0021 Oslo",
+              "kontoeiersNavn": "Skatteetaten",
+              "kontonummer": "76940518888",
+              "iban": "NO5876940518888",
+              "swiftBIC": "DNBANOKK"
+            }
+          }
+        }
+      ],
+      "stipulerteRenter": 0.0,
+      "kravbeskrivelse": {
+        "spraakTekst": [
+          {
+            "tekst": "Mva-melding",
+            "spraak": "nb"
+          },
+          {
+            "tekst": "Mva-melding",
+            "spraak": "nn"
+          },
+          {
+            "tekst": "VAT return",
+            "spraak": "en"
+          }
+        ]
+      },
+      "kravperiode": {
+        "periodeBeskrivelse": {
+          "spraakTekst": [
+            {
+              "tekst": "mars-april",
+              "spraak": "nb"
+            }
+          ]
+        },
+        "aar": "2024",
+        "fraDato": "2024-03-01",
+        "tilDato": "2024-04-01",
+        "terminTekniskNavn": "04"
+      },
+      "opprettelsesdatoForKrav": "2024-03-01",
+      "kravgruppe": "Merverdiavgift",
+      "fastsettingsmaate": "egenfastsatt"
+    },
+    {
+      "partIdentifikator": "212201782",
+      "kravidentifikator": "TEST-102",
+      "kravtype": "mvaMelding",
+      "opprinneligBeloep": 4200.0,
+      "gjenstaaendeBeloep": 4200.0,
+      "kravforfall": [
+        {
+          "kravforfallsIdentifikator": "TEST-FORFALLSID-001",
+          "forfallsdato": "2024-04-01",
+          "opprinneligBeloep": 4200.0,
+          "gjenstaaendeBeloep": 4200.0,
+          "betalingsinformasjon": {
+            "kidnummer": "0095755263306220219",
+            "konto": {
+              "bankinformasjon": "DNB, Postboks 1600 Sentrum, NO-0021 Oslo",
+              "kontoeiersNavn": "Skatteetaten",
+              "kontonummer": "76940518888",
+              "iban": "NO5876940518888",
+              "swiftBIC": "DNBANOKK"
+            }
+          }
+        }
+      ],
+      "stipulerteRenter": 0.0,
+      "kravbeskrivelse": {
+        "spraakTekst": [
+          {
+            "tekst": "Mva-melding",
+            "spraak": "nb"
+          },
+          {
+            "tekst": "Mva-melding",
+            "spraak": "nn"
+          },
+          {
+            "tekst": "VAT return",
+            "spraak": "en"
+          }
+        ]
+      },
+      "kravperiode": {
+        "periodeBeskrivelse": {
+          "spraakTekst": [
+            {
+              "tekst": "januar-februa",
+              "spraak": "nb"
+            }
+          ]
+        },
+        "aar": "2023",
+        "fraDato": "2024-01-01",
+        "tilDato": "2024-03-01",
+        "terminTekniskNavn": "06"
+      },
+      "opprettelsesdatoForKrav": "2024-01-01",
+      "kravgruppe": "Merverdiavgift",
+      "fastsettingsmaate": "egenfastsatt"
+    }
+  ]
+}

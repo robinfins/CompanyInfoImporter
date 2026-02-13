@@ -22,6 +22,26 @@ class BeneficialOwner:
 
 
 @dataclass
+class KravSummary:
+    """Sammendrag av et enkelt krav fra Skatteetaten."""
+
+    part_identifikator: str = ""
+    kravidentifikator: str = ""
+    kravtype: str = ""
+    kravgruppe: str = ""
+    kravbeskrivelse: str = ""
+    opprinnelig_beloep: float = 0.0
+    gjenstaaende_beloep: float = 0.0
+    stipulerte_renter: float = 0.0
+    kravperiode: str = ""  # periodeBeskrivelse tekst, f.eks. "mars-april"
+    kravperiode_aar: str = ""
+    kravperiode_fra: str = ""
+    kravperiode_til: str = ""
+    opprettelsesdato: str = ""
+    forfallsdatoer: list[str] = field(default_factory=list)
+
+
+@dataclass
 class APIResult:
     """Resultat fra et API-kall for et selskap."""
 
@@ -31,3 +51,4 @@ class APIResult:
     data: dict = field(default_factory=dict)
     error_message: str = ""
     beneficial_owners: list[BeneficialOwner] = field(default_factory=list)
+    krav_summary: list[KravSummary] = field(default_factory=list)

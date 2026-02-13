@@ -56,10 +56,10 @@ class ExcelWriter:
             # Ekstraher nøkkeldata fra krav og betalinger
             self.ws.cell(row=row, column=start_col, value="Data hentet")
 
-            total = self._sum_outstanding(data)
+            total = self._sum_outstanding(result)
             self.ws.cell(row=row, column=start_col + 1, value=total)
 
-            details = self._format_krav_details(data)
+            details = self._format_krav_details(result)
             self.ws.cell(row=row, column=start_col + 2, value=details)
 
         return start_col + len(headers)
@@ -168,33 +168,33 @@ class ExcelWriter:
             cell.fill = HEADER_FILL
 
     @staticmethod
-    def _sum_outstanding(data: dict) -> str:
+    def _sum_outstanding(result: APIResult) -> str:
         """Summerer utestående beløp fra krav-data."""
         try:
-            krav_list = data.get("krav", [])
-            total = sum(float(k.get("utestaendeBeloep", 0)) for k in krav_list)
+            if not result.krav_summary:
+                return "0.00 NOK"
+            total = sum(k.gjenstaaende_beloep for k in result.krav_summary)
             return f"{total:,.2f} NOK"
         except (TypeError, ValueError):
             return "Kunne ikke beregne"
 
     @staticmethod
-    def _format_krav_details(data: dict) -> str:
+    def _format_krav_details(result: APIResult) -> str:
         """Formaterer krav-detaljer til lesbar tekst."""
         try:
-            krav_list = data.get("krav", [])
+            krav_list = result.krav_summary
             if not krav_list:
                 return "Ingen aktive krav"
             parts = []
             for krav in krav_list[:10]:  # Begrens til 10 for lesbarhet
-                krav_type = krav.get("kravtype", "Ukjent")
-                beloep = krav.get("utestaendeBeloep", "?")
-                parts.append(f"{krav_type}: {beloep}")
-            result = "; ".join(parts)
+                label = krav.kravbeskrivelse or krav.kravtype or "Ukjent"
+                parts.append(f"{label}: {krav.gjenstaaende_beloep:,.2f}")
+            text = "; ".join(parts)
             if len(krav_list) > 10:
-                result += f" (+ {len(krav_list) - 10} flere)"
-            return result
+                text += f" (+ {len(krav_list) - 10} flere)"
+            return text
         except (TypeError, KeyError):
-            return str(data)
+            return "Feil ved formatering"
 
     @staticmethod
     def _format_mva_details(data: dict) -> str:

@@ -7,7 +7,7 @@ import unittest
 import openpyxl
 
 from excel.writer import ExcelWriter
-from models.company import APIResult, BeneficialOwner
+from models.company import APIResult, BeneficialOwner, KravSummary
 
 
 class TestExcelWriter(unittest.TestCase):
@@ -35,12 +35,11 @@ class TestExcelWriter(unittest.TestCase):
                 org_number="912345678",
                 api_name="krav_og_betalinger",
                 success=True,
-                data={
-                    "krav": [
-                        {"kravtype": "Restskatt", "utestaendeBeloep": 15000},
-                        {"kravtype": "MVA", "utestaendeBeloep": 8500},
-                    ]
-                },
+                data={},
+                krav_summary=[
+                    KravSummary(kravtype="Restskatt", kravbeskrivelse="Restskatt", gjenstaaende_beloep=15000),
+                    KravSummary(kravtype="MVA", kravbeskrivelse="MVA", gjenstaaende_beloep=8500),
+                ],
             ),
             "987654321": APIResult(
                 org_number="987654321",
@@ -199,7 +198,10 @@ class TestExcelWriter(unittest.TestCase):
                 org_number="912345678",
                 api_name="krav_og_betalinger",
                 success=True,
-                data={"krav": [{"kravtype": "Skatt", "utestaendeBeloep": 5000}]},
+                data={},
+                krav_summary=[
+                    KravSummary(kravtype="Skatt", kravbeskrivelse="Skatt", gjenstaaende_beloep=5000),
+                ],
             ),
         }
         mva = {

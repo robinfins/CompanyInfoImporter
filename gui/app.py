@@ -1,3 +1,4 @@
+import json
 import logging
 import queue
 import threading
@@ -107,6 +108,14 @@ class App(tk.Tk):
         """Legg til melding i logg-køen (trådsikkert)."""
         self.msg_queue.put(("log", message))
 
+    def _log_json(self, api_name: str, org: str, data: dict):
+        """Logger JSON-respons formatert i GUI-loggen."""
+        try:
+            formatted = json.dumps(data, indent=2, ensure_ascii=False)
+            self._log(f"  [{api_name}] JSON-respons for {org}:\n{formatted}")
+        except (TypeError, ValueError):
+            self._log(f"  [{api_name}] Respons for {org}: {data}")
+
     def _update_progress(self, current: int, total: int):
         """Oppdater fremdriftslinje (trådsikkert)."""
         self.msg_queue.put(("progress", current, total))
@@ -197,7 +206,9 @@ class App(tk.Tk):
                     self._update_progress(current_op, total_ops)
                     self._log(f"[{current_op}/{total_ops}] Krav/betalinger: {org}")
                     krav_results[org] = krav_client.get_krav_og_betalinger(org)
-                    if not krav_results[org].success:
+                    if krav_results[org].success:
+                        self._log_json("Krav/betalinger", org, krav_results[org].data)
+                    else:
                         self._log(f"  FEIL: {krav_results[org].error_message}")
 
                 if mva_client:
@@ -205,7 +216,9 @@ class App(tk.Tk):
                     self._update_progress(current_op, total_ops)
                     self._log(f"[{current_op}/{total_ops}] MVA: {org}")
                     mva_results[org] = mva_client.get_mva_opplysninger(org)
-                    if not mva_results[org].success:
+                    if mva_results[org].success:
+                        self._log_json("MVA", org, mva_results[org].data)
+                    else:
                         self._log(f"  FEIL: {mva_results[org].error_message}")
 
                 if rrh_client:
@@ -213,7 +226,9 @@ class App(tk.Tk):
                     self._update_progress(current_op, total_ops)
                     self._log(f"[{current_op}/{total_ops}] Reelle rettighetshavere: {org}")
                     rrh_results[org] = rrh_client.get_beneficial_owners(org)
-                    if not rrh_results[org].success:
+                    if rrh_results[org].success:
+                        self._log_json("RRH", org, rrh_results[org].data)
+                    else:
                         self._log(f"  FEIL: {rrh_results[org].error_message}")
 
             # Skriv resultater til Excel
