@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:brreg.github.io)",
+      "WebFetch(domain:docs.digdir.no)",
+      "WebFetch(domain:skatteetaten.github.io)",
+      "WebSearch",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:dokumentasjon.dsop.no)",
+      "WebFetch(domain:www.skatteetaten.no)",
+      "WebFetch(domain:data.skatteetaten.no)",
+      "Bash(pip3 list:*)",
+      "Bash(python3:*)",
+      "Bash(pip3 install:*)"
+    ]
+  }
+}

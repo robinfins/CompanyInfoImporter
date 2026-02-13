@@ -1,0 +1,12 @@
+config.yaml
+*.pem
+*.p12
+*.key
+__pycache__/
+*.pyc
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+.venv/
+venv/

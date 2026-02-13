@@ -1,0 +1,31 @@
+# Kopier denne filen til config.yaml og fyll inn dine verdier.
+# config.yaml er gitignored og skal ALDRI committes.
+
+environment: "test"  # "test" eller "prod"
+
+maskinporten:
+  client_id: "FYLL_INN_CLIENT_ID"
+  private_key_path: "/sti/til/privat-nokkel.pem"  # PKCS#8 PEM-format
+  kid: "FYLL_INN_KEY_ID"  # Key ID registrert i Maskinporten
+
+endpoints:
+  maskinporten:
+    test: "https://test.maskinporten.no/token"
+    prod: "https://maskinporten.no/token"
+  maskinporten_aud:
+    test: "https://test.maskinporten.no/"
+    prod: "https://maskinporten.no/"
+  brreg_rrh:
+    test: "https://rrh.ppe.brreg.no/api/oppslag"
+    prod: "https://rrh.brreg.no/api/oppslag"
+  skatteetaten_krav:
+    test: "https://kravogbetalinger.api.skatteetaten-test.no"
+    prod: "https://kravogbetalinger.api.skatteetaten.no"
+  skatteetaten_mva:
+    test: "https://idporten.api.skatteetaten-test.no"
+    prod: "https://mva.api.skatteetaten.no"
+
+scopes:
+  brreg_rrh: "brreg:reelle/rapporteringspliktig.begrenset"
+  krav_og_betalinger: "skatteetaten:kravogbetalinger"
+  mva: "skatteetaten:mvameldingsopplysning"
